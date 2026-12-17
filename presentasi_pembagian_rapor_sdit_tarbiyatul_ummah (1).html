@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentasi Pembagian Rapor Semester Ganjil - SDIT Tarbiyatul Ummah</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <style>
+    :root {
+      --bg-cream: #FAF8F2;
+      --bg-cream-alt: #F4EFE4;
+      --emerald-dark: #0B3B24;
+      --emerald-mid: #165236;
+      --emerald-light: #E8F0EC;
+      --gold-primary: #B89242;
+      --gold-dark: #8F6B28;
+      --gold-light: #F7F1E3;
+      --brown-crest: #6B3E23;
+      --text-main: #152921;
+      --text-muted: #4A5E55;
+    }
+
+    .font-arabic {
+      font-family: 'Amiri', serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0D2319;
+      color: var(--text-main);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    /* Responsive 16:9 Stage Wrapper */
+    #presentation-viewport {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: radial-gradient(circle at center, #183E2E 0%, #0B1E16 100%);
+    }
+
+    #slide-stage {
+      width: 1280px;
+      height: 720px;
+      background-color: var(--bg-cream);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55);
+      transform-origin: center center;
+      transition: transform 0.2s ease-out;
+    }
+
+    /* Fonts */
+    .font-serif-title {
+      font-family: 'Lora', serif;
+    }
+    .font-crest {
+      font-family: 'Cinzel', serif;
+    }
+
+    /* Slide Transitions */
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px) scale(0.992);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 10;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      z-index: 20;
+    }
+
+    /* Card Styling matching template d59cf6a7 */
+    .template-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(19, 62, 43, 0.08), 0 1px 3px rgba(182, 141, 64, 0.15);
+      border: 1px solid rgba(182, 141, 64, 0.22);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .template-card-clickable:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px rgba(19, 62, 43, 0.15);
+      border-color: var(--gold-primary);
+    }
+
+    /* Bottom Synergy Banner Shape matching template */
+    .synergy-banner {
+      background: #FFFFFF;
+      border: 2px solid var(--gold-primary);
+      box-shadow: 0 6px 20px rgba(19, 62, 43, 0.09);
+      position: relative;
+    }
+
+    /* Progress Bar Animations */
+    .bar-fill {
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Floating Control Bar */
+    #controls-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      background: rgba(19, 62, 43, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(182, 141, 64, 0.45);
+      border-radius: 999px;
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      opacity: 0.92;
+      transition: opacity 0.25s ease;
+    }
+
+    #controls-bar:hover {
+      opacity: 1;
+    }
+
+    .ctrl-btn {
+      color: #F9F7F1;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .ctrl-btn:hover:not(:disabled) {
+      background: rgba(182, 141, 64, 0.28);
+      color: #FDE68A;
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Slide Overview Modal */
+    #overview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 30, 22, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+
+    #overview-modal.open {
+      display: flex;
+    }
+
+    /* Custom Scrollbar for overview if needed */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold-primary);
+      border-radius: 3px;
+    }
+
+    /* =========================================================
+       RESPONSIVE OVERRIDES FOR TABLET & MOBILE (< 1024px)
+       ========================================================= */
+    @media (max-width: 1023px) {
+      body {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        display: block;
+        user-select: text;
+      }
+
+      #presentation-viewport {
+        width: 100%;
+        height: auto;
+        min-height: 100vh;
+        display: block;
+        padding-bottom: 84px;
+      }
+
+      #slide-stage {
+        width: 100%;
+        height: auto;
+        min-height: calc(100vh - 84px);
+        overflow: visible;
+        transform: none !important;
+        box-shadow: none;
+      }
+
+      /* Hide fixed desktop SVG frame on small screens for crisp readability */
+      #template-ornaments {
+        display: none;
+      }
+
+      /* Compact Corner Logo Badge on Mobile/Tablet */
+      #corner-logo-badge {
+        position: fixed !important;
+        top: 12px !important;
+        left: 12px !important;
+        width: 56px !important;
+        height: 56px !important;
+        padding: 3px !important;
+        z-index: 60 !important;
+      }
+
+      .slide {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: auto;
+        min-height: calc(100vh - 84px);
+        display: none;
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+      }
+
+      .slide.active {
+        display: block;
+      }
+
+      /* Adaptive Padding & Stacking inside Slides */
+      .slide > div {
+        padding: 76px 18px 28px 18px !important;
+        height: auto !important;
+        gap: 18px !important;
+      }
+
+      /* Reset desktop left-padding intended for 146px badge */
+      .slide .pl-32,
+      .slide .pl-16,
+      .slide .pl-14 {
+        padding-left: 0 !important;
+      }
+
+      /* Slide 1 Hero Stacking */
+      .slide:first-of-type > div {
+        flex-direction: column !important;
+        text-align: center;
+        justify-content: center !important;
+      }
+      .slide:first-of-type .w-\[370px\] {
+        width: 180px !important;
+        height: 180px !important;
+        padding: 10px !important;
+      }
+      .slide:first-of-type .w-24 {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .slide:first-of-type .inline-flex {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .slide:first-of-type .template-card {
+        flex-direction: column !important;
+        text-align: center;
+        gap: 12px;
+      }
+      .slide:first-of-type .border-l {
+        border-left: none !important;
+        border-top: 1px solid #E5DEC9;
+        padding-left: 0 !important;
+        padding-top: 10px;
+        text-align: center !important;
+        width: 100%;
+      }
+
+      /* Responsive Slide Headers */
+      .slide .flex.items-end.justify-between {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 8px;
+      }
+      .slide .text-right {
+        text-align: left !important;
+      }
+
+      /* Fluid Typography using clamp() */
+      .slide h1 {
+        font-size: clamp(1.75rem, 6vw, 2.5rem) !important;
+      }
+      .slide h2 {
+        font-size: clamp(1.35rem, 4.8vw, 1.9rem) !important;
+        line-height: 1.25 !important;
+      }
+      .font-arabic {
+        font-size: clamp(1.4rem, 5.5vw, 2rem) !important;
+        line-height: 1.9 !important;
+      }
+
+      /* Responsive Grids: 1 column on Mobile */
+      .slide .grid-cols-12,
+      .slide .grid-cols-3,
+      .slide .grid-cols-2 {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+      }
+      .slide .col-span-5,
+      .slide .col-span-7,
+      .slide .col-span-4,
+      .slide .col-span-8 {
+        grid-column: span 1 / span 1 !important;
+      }
+
+      /* Horizontal Scroll for Comparison Chart on narrow viewports */
+      #comparison-chart-slot {
+        overflow-x: auto;
+        justify-content: flex-start !important;
+        height: auto !important;
+      }
+      #comparison-chart-slot svg {
+        min-width: 540px;
+        height: auto;
+      }
+
+      /* Synergy Banner Stacking */
+      .synergy-banner {
+        flex-direction: column !important;
+        text-align: center;
+        gap: 10px !important;
+        padding: 16px !important;
+      }
+      .synergy-banner .border-l {
+        border-left: none !important;
+        border-top: 1px solid #E2DAC6;
+        padding-left: 0 !important;
+        padding-top: 10px;
+        text-align: center !important;
+        width: 100%;
+      }
+      .synergy-banner .fa-arrow-left,
+      .synergy-banner .fa-arrow-right {
+        display: none;
+      }
+
+      /* Slide 11 Stacked Time Bar */
+      .slide .h-16.rounded-2xl.flex {
+        height: auto !important;
+        flex-direction: column !important;
+      }
+      .slide .h-16.rounded-2xl.flex > div {
+        width: 100% !important;
+        padding: 14px !important;
+        text-align: center;
+      }
+
+      /* Touch-friendly Bottom Navigation Bar */
+      #controls-bar {
+        bottom: 10px;
+        width: calc(100% - 20px);
+        max-width: 440px;
+        justify-content: space-between;
+        padding: 6px 10px;
+        gap: 4px;
+      }
+      .ctrl-btn {
+        padding: 10px 12px;
+        font-size: 12px;
+        min-height: 40px;
+      }
+      #btn-prev span,
+      #btn-next span,
+      #btn-fullscreen span {
+        display: none;
+      }
+    }
+
+    /* Tablet 2-Column Grid for Slide 2 Class Cards (640px - 1023px) */
+    @media (min-width: 640px) and (max-width: 1023px) {
+      #overview-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="presentation-viewport">
+    <!-- 1280x720 Fixed-Coordinate Stage Scaled Responsively -->
+    <div id="slide-stage">
+      <!-- =========================================================
+           PERSISTENT ISLAMIC GEOMETRIC FRAME & CORNER ORNAMENTS
+           (Matches Template d59cf6a7.jpeg)
+           ========================================================= -->
+      <svg
+        id="template-ornaments"
+        viewBox="0 0 1280 720"
+        width="1280"
+        height="720"
+        style="position: absolute; inset: 0; pointer-events: none; z-index: 5;"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <!-- Islamic Star Lattice Pattern -->
+          <pattern id="islamic-star-pattern" x="0" y="0" width="48" height="48" patternUnits="userSpaceOnUse">
+            <g stroke="#B68D40" stroke-width="1" fill="none" opacity="0.38">
+              <rect x="10" y="10" width="28" height="28" />
+              <rect x="10" y="10" width="28" height="28" transform="rotate(45 24 24)" />
+              <circle cx="24" cy="24" r="5" />
+              <path d="M0 24 H10 M38 24 H48 M24 0 V10 M24 38 V48" />
+            </g>
+          </pattern>
+
+          <!-- Clip Paths for Top-Right and Bottom-Left Corner Triangles -->
+          <clipPath id="top-right-corner-clip">
+            <polygon points="1030,0 1280,0 1280,235 1215,235 1215,130 1135,130 1135,65 1030,65" />
+          </clipPath>
+          <clipPath id="bottom-left-corner-clip">
+            <polygon points="0,485 65,485 65,590 145,590 145,655 250,655 250,720 0,720" />
+          </clipPath>
+          <clipPath id="top-left-ribbon-clip">
+            <polygon points="0,0 245,0 0,245" />
+          </clipPath>
+        </defs>
+
+        <!-- Top-Left Emerald & Gold Diagonal Accent behind Logo Badge -->
+        <polygon points="0,0 248,0 0,248" fill="#133E2B" />
+        <polygon points="0,0 248,0 0,248" fill="url(#islamic-star-pattern)" clip-path="url(#top-left-ribbon-clip)" />
+        <line x1="248" y1="0" x2="0" y2="248" stroke="#B68D40" stroke-width="5" />
+        <line x1="264" y1="0" x2="0" y2="264" stroke="#B68D40" stroke-width="1.5" />
+
+        <!-- Top-Right Stepped Emerald & Islamic Geometric Corner -->
+        <polygon points="1030,0 1280,0 1280,235 1215,235 1215,130 1135,130 1135,65 1030,65" fill="#133E2B" />
+        <rect x="1030" y="0" width="250" height="235" fill="url(#islamic-star-pattern)" clip-path="url(#top-right-corner-clip)" />
+
+        <!-- Bottom-Left Stepped Emerald & Islamic Geometric Corner -->
+        <polygon points="0,485 65,485 65,590 145,590 145,655 250,655 250,720 0,720" fill="#133E2B" />
+        <rect x="0" y="485" width="250" height="235" fill="url(#islamic-star-pattern)" clip-path="url(#bottom-left-corner-clip)" />
+
+        <!-- Outer & Inner Architectural Gold Line Frame -->
+        <!-- Top & Right Geometric Stepped Border -->
+        <polyline
+          points="995,28 1110,28 1110,92 1188,92 1188,162 1244,162 1244,672 885,672"
+          fill="none"
+          stroke="#B68D40"
+          stroke-width="2"
+        />
+        <polyline
+          points="1008,42 1096,42 1096,106 1174,106 1174,176 1230,176 1230,658 872,658"
+          fill="none"
+          stroke="#B68D40"
+          stroke-width="1.2"
+          opacity="0.75"
+        />
+
+        <!-- Left & Bottom Geometric Stepped Border -->
+        <polyline
+          points="36,275 36,465 92,465 92,562 172,562 172,628 408,628"
+          fill="none"
+          stroke="#B68D40"
+          stroke-width="2"
+        />
+        <polyline
+          points="50,288 50,452 106,452 106,548 186,548 186,614 395,614"
+          fill="none"
+          stroke="#B68D40"
+          stroke-width="1.2"
+          opacity="0.75"
+        />
+      </svg>
+
+      <!-- =========================================================
+           PERSISTENT TOP-LEFT CIRCULAR SCHOOL LOGO BADGE
+           (Visible on Slides 2–10, hidden on Slide 1 which has large hero logo)
+           ========================================================= -->
+      <div
+        id="corner-logo-badge"
+        onclick="goToSlide(0)"
+        title="Kembali ke Sampul"
+        style="
+          position: absolute;
+          top: 22px;
+          left: 26px;
+          width: 146px;
+          height: 146px;
+          border-radius: 50%;
+          background: #FFFFFF;
+          box-shadow: 0 10px 28px rgba(19, 62, 43, 0.22), 0 2px 6px rgba(0, 0, 0, 0.12);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 6px;
+          z-index: 40;
+          cursor: pointer;
+          transition: transform 0.25s ease, opacity 0.3s ease;
+        "
+        onmouseover="this.style.transform='scale(1.04)'"
+        onmouseout="this.style.transform='scale(1)'"
+      >
+        <!-- Reusable Logo Container injected via JS for razor-sharp SVG -->
+        <div class="school-logo-slot w-full h-full"></div>
+      </div>
+
+      <!-- =========================================================
+           SLIDE 1: SAMPUL (COVER SLIDE)
+           ========================================================= -->
+      <section class="slide active" data-title="1. Sampul Pembagian Rapor">
+        <div class="w-full h-full flex items-center justify-between px-24 py-14 relative z-20">
+          <!-- Left Hero Logo Emblem -->
+          <div class="w-[370px] h-[370px] rounded-full bg-white p-4 flex items-center justify-center flex-shrink-0"
+               style="box-shadow: 0 18px 45px rgba(19, 62, 43, 0.18), 0 0 0 6px rgba(182, 141, 64, 0.25);">
+            <div class="school-logo-slot w-full h-full"></div>
+          </div>
+
+          <!-- Right Title & Principal Info -->
+          <div class="flex-1 pl-14 flex flex-col justify-center">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#133E2B] text-[#F9F7F1] text-xs font-bold tracking-widest uppercase w-fit mb-5">
+              <i class="fa-solid fa-star-and-crescent text-[#D4AF37]"></i>
+              <span>Tahun Pelajaran 2026 / 2027</span>
+            </div>
+
+            <h1 class="font-serif-title text-[46px] font-bold text-[#133E2B] leading-[1.14] tracking-tight mb-3">
+              PEMBAGIAN RAPOR<br />
+              <span class="text-[#8F6B28]">SEMESTER GANJIL</span>
+            </h1>
+
+            <p class="text-[21px] font-extrabold text-[#1B4D3E] tracking-wide mb-4">
+              SDIT TARBIYATUL UMMAH — PAMIJAHAN BOGOR
+            </p>
+
+            <div class="w-24 h-1.5 bg-[#B68D40] rounded-full mb-5"></div>
+
+            <p class="text-[17px] text-[#3F534A] leading-relaxed mb-7 max-w-[600px]">
+              Laporan Capaian Perkembangan Akademik, Tahfidz &amp; Tahsin Metode Ummi, serta Pembinaan Akhlaq Siswa Kelas I – VI.
+            </p>
+
+            <!-- Principal Card -->
+            <div class="template-card px-6 py-4 flex items-center justify-between max-w-[610px] bg-white/95">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-[#133E2B] text-[#F9F7F1] flex items-center justify-center text-xl">
+                  <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-[#8F6B28]">Disampaikan Oleh Kepala Sekolah</p>
+                  <p class="text-[19px] font-extrabold text-[#133E2B]">Muhammad Ikram Jundulloh, S.Kom</p>
+                </div>
+              </div>
+              <div class="text-right border-l border-[#E5DEC9] pl-5">
+                <p class="text-xs font-semibold text-[#5C6F66]">Pamijahan, Bogor</p>
+                <p class="text-sm font-bold text-[#133E2B]">23 Desember 2026</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 2: GAMBARAN UMUM & REKAPITULASI KELAS I – VI (TEMPLATE 3x2)
+           ========================================================= -->
+      <section class="slide" data-title="2. Rekapitulasi Kelas I – VI">
+        <div class="w-full h-full flex flex-col justify-between px-20 pt-9 pb-11 relative z-20">
+          <!-- Header Centered matching template d59cf6a7 -->
+          <div class="text-center pl-16">
+            <h2 class="font-serif-title text-[34px] font-bold text-[#133E2B] tracking-tight leading-tight">
+              PEMBAGIAN RAPOR SEMESTER GANJIL
+            </h2>
+            <p class="text-[17px] font-extrabold text-[#1B4D3E] tracking-wide mt-0.5">
+              SDIT TARBIYATUL UMMAH — PAMIJAHAN BOGOR
+            </p>
+            <p class="text-[14px] font-medium text-[#556960] mt-0.5">
+              Rekapitulasi Capaian Kelas I – VI &amp; Sinergi Orang Tua <span class="text-[#8F6B28] font-semibold">(Klik kartu kelas untuk detail)</span>
+            </p>
+          </div>
+
+          <!-- 3x2 Grid of 6 Class Cards -->
+          <div id="overview-cards-grid" class="grid grid-cols-3 gap-5 px-4 my-auto">
+            <!-- Populated dynamically by JS for crisp SVG mini-charts & interactivity -->
+          </div>
+
+          <!-- Bottom Synergy Banner matching template d59cf6a7 -->
+          <div class="flex justify-center">
+            <div
+              onclick="goToSlide(11)"
+              title="Lihat Detail Sinergi Orang Tua & Sekolah"
+              class="synergy-banner rounded-2xl px-8 py-2.5 flex items-center gap-6 cursor-pointer hover:scale-[1.01] transition-transform"
+            >
+              <div class="flex items-center gap-2.5 text-[#133E2B] font-bold text-sm">
+                <i class="fa-solid fa-handshake text-2xl text-[#1B4D3E]"></i>
+                <span>Komitmen Bersama</span>
+              </div>
+              <i class="fa-solid fa-arrow-left text-[#B68D40]"></i>
+              <div class="flex items-center gap-2.5 text-[#8F6B28] font-bold text-sm">
+                <i class="fa-solid fa-children text-2xl text-[#B68D40]"></i>
+                <span>Orang Tua &amp; Ananda</span>
+              </div>
+              <i class="fa-solid fa-arrow-right text-[#B68D40]"></i>
+              <div class="flex items-center gap-2.5 text-[#133E2B] font-bold text-sm">
+                <i class="fa-solid fa-school text-2xl text-[#133E2B]"></i>
+                <span>SDIT Tarbiyatul Ummah</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 3: CAPAIAN KELAS I (FASE A)
+           ========================================================= -->
+      <section class="slide" data-title="3. Capaian Kelas I (Fase A)">
+        <div class="w-full h-full flex flex-col justify-between px-20 pt-10 pb-14 relative z-20">
+          <!-- Slide Header -->
+          <div class="pl-32 flex items-end justify-between border-b border-[#E2DAC6] pb-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-md bg-[#E8F0EC] text-[#133E2B] text-xs font-extrabold uppercase tracking-wider mb-1.5">
+                Fase A • Kelas Bawah
+              </span>
+              <h2 class="font-serif-title text-[34px] font-bold text-[#133E2B] leading-none">
+                Capaian Perkembangan Kelas I (Satu)
+              </h2>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#8F6B28]">Wali Kelas</p>
+              <p class="text-[18px] font-extrabold text-[#133E2B]">Siti Nurkholisoh, S.Pd.</p>
+            </div>
+          </div>
+
+          <!-- Content Grid -->
+          <div class="grid grid-cols-12 gap-6 my-auto pt-2">
+            <!-- Left Column: Visual Percentage & Score Summary -->
+            <div class="col-span-5 template-card p-6 flex flex-col justify-between bg-white">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-sm font-extrabold uppercase tracking-wider text-[#133E2B]">Indikator Capaian Kelas</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#F7F1E3] text-[#8F6B28] text-xs font-bold">Estimasi Fase A</span>
+                </div>
+
+                <!-- Metric Bars -->
+                <div class="space-y-4 mt-4">
+                  <div>
+                    <div class="flex justify-between text-sm font-bold mb-1">
+                      <span class="text-[#152921]">Akademik (Rentang 80,82 – 93,73)</span>
+                      <span class="text-[#133E2B] font-extrabold">~87%</span>
+                    </div>
+                    <div class="w-full h-3.5 bg-[#E8F0EC] rounded-full overflow-hidden">
+                      <div class="bar-fill h-full bg-[#133E2B] rounded-full" style="width: 87%;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-sm font-bold mb-1">
+                      <span class="text-[#152921]">Tahfidz Juz 30 &amp; Ummi Jilid 1–2</span>
+                      <span class="text-[#8F6B28] font-extrabold">~88%</span>
+                    </div>
+                    <div class="w-full h-3.5 bg-[#F7F1E3] rounded-full overflow-hidden">
+                      <div class="bar-fill h-full bg-[#B68D40] rounded-full" style="width: 88%;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-sm font-bold mb-1">
+                      <span class="text-[#152921]">Akhlaq &amp; Pembiasaan (B – SB)</span>
+                      <span class="text-[#1B4D3E] font-extrabold">~82%</span>
+                    </div>
+                    <div class="w-full h-3.5 bg-[#E8F0EC] rounded-full overflow-hidden">
+                      <div class="bar-fill h-full bg-[#1B4D3E] rounded-full" style="width: 82%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-5 p-4 rounded-xl bg-[#F4F0E6] border border-[#E5DEC9]">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-[#8F6B28] mb-1">
+                  <i class="fa-solid fa-seedling mr-1"></i> Catatan Transisi Fase A
+                </p>
+                <p class="text-[14px] text-[#2B3E36] leading-snug">
+                  Adaptasi belajar siswa kelas I berjalan sangat positif. Fondasi membaca, berhitung dasar, dan hafalan surat pendek berkembang pesat.
+                </p>
+              </div>
+            </div>
+
+            <!-- Right Column: 3 Detailed Aspect Cards -->
+            <div class="col-span-7 flex flex-col gap-4 justify-between">
+              <div class="template-card p-5 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-[#133E2B] text-white flex items-center justify-center text-xl flex-shrink-0">
+                  <i class="fa-solid fa-book-open"></i>
+                </div>
+                <div>
+                  <h3 class="text-[18px] font-extrabold text-[#133E2B] mb-1">Capaian Akademik (80,82 – 93,73)</h3>
+                  <p class="text-[15px] text-[#3B4E46] leading-relaxed">
+                    <strong>Titik Kuat:</strong> Sangat baik pada mata pelajaran <strong>IPAS, Bahasa Sunda, dan Bahasa Indonesia</strong>.<br />
+                    <strong>Penguatan Lanjutan:</strong> Kosakata dasar <strong>Bahasa Inggris</strong> dan koordinasi gerak pada <strong>PJOK</strong>.
+                  </p>
+                </div>
+              </div>
+
+              <div class="template-card p-5 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-[#B68D40] text-white flex items-center justify-center text-xl flex-shrink-0">
+                  <i class="fa-solid fa-quran"></i>
+                </div>
+                <div>
+                  <h3 class="text-[18px] font-extrabold text-[#8F6B28] mb-1">Tahfidz &amp; Tahsin Metode Ummi</h3>
+                  <p class="text-[15px] text-[#3B4E46] leading-relaxed">
+                    <strong>Tahfidz Juz 30:</strong> Menghafal surat pendek (<em>Al-Qari'ah, Al-Fil, Al-Ma'un, Al-Humazah, Al-Kafirun, An-Nasr</em>) dengan predikat <strong>Jayyid Jiddan s.d. Mumtaz</strong>.<br />
+                    <strong>Tahsin:</strong> Berada pada jenjang <strong>Ummi Jilid 1 – 2</strong> dengan pengenalan huruf hijaiyah berharakat.
+                  </p>
+                </div>
+              </div>
+
+              <div class="template-card p-5 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-[#1B4D3E] text-white flex items-center justify-center text-xl flex-shrink-0">
+                  <i class="fa-solid fa-hands-praying"></i>
+                </div>
+                <div>
+                  <h3 class="text-[18px] font-extrabold text-[#1B4D3E] mb-1">Akhlaq &amp; Pembiasaan Harian</h3>
+                  <p class="text-[15px] text-[#3B4E46] leading-relaxed">
+                    Kegiatan <strong>Ibadah, Life Skills, dan Pramuka</strong> meraih predikat <strong>Baik (B) – Sangat Baik (SB)</strong>. Fokus pendampingan pada pembiasaan dzikir &amp; doa, menjaga lisan, serta konsentrasi di kelas.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 4: CAPAIAN KELAS II (FASE A - DATA PDF LENGKAP)
+           ========================================================= -->
+      <section class="slide" data-title="4. Capaian Kelas II (Fase A)">
+        <div class="w-full h-full flex flex-col justify-between px-20 pt-10 pb-14 relative z-20">
+          <!-- Slide Header -->
+          <div class="pl-32 flex items-end justify-between border-b border-[#E2DAC6] pb-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-md bg-[#E8F0EC] text-[#133E2B] text-xs font-extrabold uppercase tracking-wider mb-1.5">
+                Fase A • Data E-Rapor Terukur
+              </span>
+              <h2 class="font-serif-title text-[34px] font-bold text-[#133E2B] leading-none">
+                Capaian Perkembangan Kelas II (Dua)
+              </h2>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#8F6B28]">Wali Kelas</p>
+              <p class="text-[18px] font-extrabold text-[#133E2B]">Siti Maesaroh, S.Pd.</p>
+            </div>
+          </div>
+
+          <!-- Content Grid -->
+          <div class="grid grid-cols-12 gap-6 my-auto pt-2">
+            <!-- Left Column: Exact PDF Percentages -->
+            <div class="col-span-5 template-card p-6 flex flex-col justify-between bg-white">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-sm font-extrabold uppercase tracking-wider text-[#133E2B]">Persentase Capaian (PDF)</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#E8F0EC] text-[#133E2B] text-xs font-bold">Rata-rata 86,82</span>
+                </div>
+
+                <div class="space-y-4 mt-4">
+                  <div>
+                    <div class="flex justify-between text-sm font-bold mb-1">
+                      <span class="text-[#152921]">Akademik (Rentang 79,18 – 92,27)</span>
+                      <span class="text-[#133E2B] font-extrabold text-base">87%</span>
+                    </div>
+                    <div class="w-full h-4 bg-[#E8F0EC] rounded-full overflow-hidden">
+                      <div class="bar-fill h-full bg-[#133E2B] rounded-full" style="width: 87%;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-sm font-bold mb-1">
+                      <span class="text-[#152921]">Tahfidz &amp; Tahsin (Juz 30 • Ummi 1–3)</span>
+                      <span class="text-[#8F6B28] font-extrabold text-base">90%</span>
+                    </div>
+                    <div class="w-full h-4 bg-[#F7F1E3] rounded-full overflow-hidden">
+                      <div class="bar-fill h-full bg-[#B68D40] rounded-full" style="width: 90%;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-sm font-bold mb-1">
+                      <span class="text-[#152921]">Akhlaq &amp; Pembiasaan (SB &amp; BSH)</span>
+                      <span class="text-[#1B4D3E] font-extrabold text-base">77%</span>
+                    </div>
+                    <div class="w-full h-4 bg-[#E8F0EC] rounded-full overflow-hidden">
+                      <div class="bar-fill h-full bg-[#1B4D3E] rounded-full" style="width: 77%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4 p-4 rounded-xl bg-[#FDF6E7] border border-[#E6CFA3]">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-[#8F6B28] mb-1">
+                  <i class="fa-solid fa-triangle-exclamation mr-1"></i> Perhatian Khusus Orang Tua
+                </p>
+                <p class="text-[13.5px] text-[#3B3322] leading-snug">
+                  Kedisiplinan kehadiran perlu dijaga (tercatat ketidakhadiran 13–21 hari pada beberapa siswa) serta latihan membaca pemahaman di rumah.
+                </p>
+              </div>
+            </div>
+
+            <!-- Right Column: Detailed Strengths & Challenges -->
+            <div class="col-span-7 flex flex-col gap-4 justify-between">
+              <div class="template-card p-5 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-[#133E2B] text-white flex items-center justify-center text-xl flex-shrink-0">
+                  <i class="fa-solid fa-calculator"></i>
+                </div>
+                <div>
+                  <h3 class="text-[18px] font-extrabold text-[#133E2B] mb-1">Akademik Unggul (87% • Rata-rata 86,82)</h3>
+                  <p class="text-[14.5px] text-[#3B4E46] leading-relaxed">
+                    Kuat pada <strong>Tauhid, PPKn, Matematika</strong> (bilangan s.d. 999, nilai tempat, operasi hitung, bangun datar/ruang), <strong>IPAS, dan Bahasa Sunda</strong>. Penguatan pada menulis kalimat efektif, ejaan Bahasa Inggris, &amp; mufrodat Arab.
+                  </p>
+                </div>
+              </div>
+
+              <div class="template-card p-5 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-[#B68D40] text-white flex items-center justify-center text-xl flex-shrink-0">
+                  <i class="fa-solid fa-star"></i>
+                </div>
+                <div>
+                  <h3 class="text-[18px] font-extrabold text-[#8F6B28] mb-1">Tahfidz &amp; Tahsin Tertinggi (90%)</h3>
+                  <p class="text-[14.5px] text-[#3B4E46] leading-relaxed">
+                    Seluruh siswa di <strong>Juz 30</strong> (<em>Al-Fiil s.d. Al-Fajr</em>; 4 Mumtaz, 3 Jayyid Jiddan) dan <strong>Ummi 1–3</strong> (6 dari 7 Mumtaz). Perlu ketelitian <strong>panjang-pendek (mad)</strong>, makhraj huruf mirip, dan keberanian suara saat setoran.
+                  </p>
+                </div>
+              </div>
+
+              <div class="template-card p-5 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-[#1B4D3E] text-white flex items-center justify-center text-xl flex-shrink-0">
+                  <i class="fa-solid fa-heart-circle-check"></i>
+                </div>
+                <div>
+                  <h3 class="text-[18px] font-extrabold text-[#1B4D3E] mb-1">Akhlaq, Pilar Karakter &amp; Diniyah (77%)</h3>
+                  <p class="text-[14.5px] text-[#3B4E46] leading-relaxed">
+                    <strong>Ibadah, Life Skills, dan Pramuka</strong> mayoritas <strong>Sangat Baik (SB)</strong>; Pilar Karakter (Pilar 3 &amp; K.4) dominan <strong>BSH–SB</strong>; Doa &amp; Hadits bernilai <em>Jayyid s.d. Mumtaz</em>. Tingkatkan fokus saat dzikir/doa bersama.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 5: CAPAIAN KELAS III (FASE B)
+           ========================================================= -->
+      <section class="slide" data-title="5. Capaian Kelas III (Fase B)">
+        <div class="w-full h-full flex flex-col justify-between px-20 pt-10 pb-14 relative z-20">
+          <!-- Slide Header -->
+          <div class="pl-32 flex items-end justify-between border-b border-[#E2DAC6] pb-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-md bg-[#E8F0EC] text-[#133E2B] text-xs font-extrabold uppercase tracking-wider mb-1.5">
+                Fase B • Transisi Kelas Menengah
+              </span>
+              <h2 class="font-serif-title text-[34px] font-bold text-[#133E2B] leading-none">
+                Capaian Perkembangan Kelas III (Tiga)
+              </h2>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#8F6B28]">Wali Kelas</p>
+              <p class="text-[18px] font-extrabold text-[#133E2B]">Marhamatul Awaliyah, S.Pd.</p>
+            </div>
+          </div>
+
+          <!-- Content Grid -->
+          <div class="grid grid-cols-12 gap-6 my-auto pt-2">
+            <div class="col-span-5 template-card p-6 flex flex-col justify-between bg-white">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-sm font-extrabold uppercase tracking-wider text-[#133E2B]">Indikator Capaian Kelas</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#F7F1E3] text-[#8F6B28] text-xs font-bold">Estimasi Fase B</span>
+                </div>
+
+                <div class="space-y-4 mt-4">
+                  <div>
+                    <div class="flex justify-between text-sm font-bold mb-1">
+                      <span class="text-[#152921]">Akademik (Rentang 75,73 – 93,27)</span>
+                      <span class="text-[#133E2B] font-extrabold">~84%</span>
+                    </div>
+                    <div class="w-full h-3.5 bg-[#E8F0EC] rounded-full overflow-hidden">
+                      <div class="bar-fill h-full bg-[#133E2B] rounded-full" style="width: 84%;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-sm font-bold mb-1">
+                      <span class="text-[#152921]">Tahfidz Juz 30 &amp; Ummi Jilid 2–3</span>
+                      <span class="text-[#8F6B28] font-extrabold">~80%</span>
+                    </div>
+                    <div class="w-full h-3.5 bg-[#F7F1E3] rounded-full overflow-hidden">
+                      <div class="bar-fill h-full bg-[#B68D40] rounded-full" style="width: 80%;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-sm font-bold mb-1">
+                      <span class="text-[#152921]">Akhlaq &amp; Pembiasaan (B – SB)</span>
+                      <span class="text-[#1B4D3E] font-extrabold">~80%</span>
+                    </div>
+                    <div class="w-full h-3.5 bg-[#E8F0EC] rounded-full overflow-hidden">
+                      <div class="bar-fill h-full bg-[#1B4D3E] rounded-full" style="width: 80%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-5 p-4 rounded-xl bg-[#F4F0E6] border border-[#E5DEC9]">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-[#8F6B28] mb-1">
+                  <i class="fa-solid fa-pen-nib mr-1"></i> Fokus Pengembangan Fase B
+                </p>
+                <p class="text-[14px] text-[#2B3E36] leading-snug">
+                  Meningkatkan ketekunan dan kerapian menulis serta kekhusyukan anak saat mengikuti pembiasaan ibadah berjamaah.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-span-7 flex flex-col gap-4 justify-between">
+              <div class="template-card p-5 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-[#133E2B] text-white flex items-center justify-center text-xl flex-shrink-0">
+                  <i class="fa-solid fa-language"></i>
+                </div>
+                <div>
+                  <h3 class="text-[18px] font-extrabold text-[#133E2B] mb-1">Capaian Akademik (75,73 – 93,27)</h3>
+                  <p class="text-[15px] text-[#3B4E46] leading-relaxed">
+                    <strong>Titik Kuat:</strong> Menonjol pada rumpun bahasa dan literasi, yakni <strong>Bahasa Indonesia, Bahasa Sunda, dan Bahasa Arab</strong>.<br />
+                    <strong>Penguatan Lanjutan:</strong> Bimbingan bertahap pada pemahaman kosa kata <strong>Bahasa Inggris</strong> dan praktik <strong>PJOK</strong>.
+                  </p>
+                </div>
+              </div>
+
+              <div class="template-card p-5 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-[#B68D40] text-white flex items-center justify-center text-xl flex-shrink-0">
+                  <i class="fa-solid fa-book-quran"></i>
+                </div>
+                <div>
+                  <h3 class="text-[18px] font-extrabold text-[#8F6B28] mb-1">Tahfidz Juz 30 &amp; Tahsin Ummi 2–3</h3>
+                  <p class="text-[15px] text-[#3B4E46] leading-relaxed">
+                    <strong>Tahfidz:</strong> Hafalan surat-surat di <strong>Juz 30</strong> berkembang bervariasi pada predikat <strong>Jayyid hingga Jayyid Jiddan</strong>.<br />
+                    <strong>Tahsin:</strong> Tilawah metode Ummi berada pada tingkat <strong>Jilid 2 dan Jilid 3</strong> dengan penekanan kelancaran harakat panjang.
+                  </p>
+                </div>
+              </div>
+
+              <div class="template-card p-5 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-[#1B4D3E] text-white flex items-center justify-center text-xl flex-shrink-0">
+                  <i class="fa-solid fa-mosque"></i>
+                </div>
+                <div>
+                  <h3 class="text-[18px] font-extrabold text-[#1B4D3E] mb-1">Sikap, Diniyah &amp; Pembiasaan</h3>
+                  <p class="text-[15px] text-[#3B4E46] leading-relaxed">
+                    Kegiatan <strong>Life Skill, Ibadah, dan Pramuka</strong> mayoritas meraih <strong>Baik (B) hingga Sangat Baik (SB)</strong>. Perlu pendampingan agar ananda lebih fokus saat menyalin tulisan dan khusyuk dalam kegiatan keagamaan.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 6: CAPAIAN KELAS IV PAKISTAN (FASE B LANJUTAN)
+           ========================================================= -->
+      <section class="slide" data-title="6. Capaian Kelas IV Pakistan">
+        <div class="w-full h-full flex flex-col justify-between px-20 pt-10 pb-14 relative z-20">
+          <!-- Slide Header -->
+          <div class="pl-32 flex items-end justify-between border-b border-[#E2DAC6] pb-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-md bg-[#E8F0EC] text-[#133E2B] text-xs font-extrabold uppercase tracking-wider mb-1.5">
+                Fase B Lanjutan • Data Persentase Terukur
+              </span>
+              <h2 class="font-serif-title text-[34px] font-bold text-[#133E2B] leading-none">
+                Capaian Perkembangan Kelas IV Pakistan
+              </h2>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#8F6B28]">Wali Kelas</p>
+              <p class="text-[18px] font-extrabold text-[#133E2B]">Julianissa Putri Utami, S.Pd.</p>
+            </div>
+          </div>
+
+          <!-- Content Grid -->
+          <div class="grid grid-cols-12 gap-6 my-auto pt-2">
+            <!-- Left Column: Exact Class IV Percentages -->
+            <div class="col-span-5 template-card p-6 flex flex-col justify-between bg-white">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-sm font-extrabold uppercase tracking-wider text-[#133E2B]">Persentase Perkembangan</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#F7F1E3] text-[#8F6B28] text-xs font-bold">Kelas IV Pakistan</span>
+                </div>
+
+                <div class="space-y-4 mt-4">
+                  <div>
+                    <div class="flex justify-between text-sm font-bold mb-1">
+                      <span class="text-[#152921]">Akademik (Pemahaman &amp; Tugas)</span>
+                      <span class="text-[#133E2B] font-extrabold text-base">80%</span>
+                    </div>
+                    <div class="w-full h-4 bg-[#E8F0EC] rounded-full overflow-hidden">
+                      <div class="bar-fill h-full bg-[#133E2B] rounded-full" style="width: 80%;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-sm font-bold mb-1">
+                      <span class="text-[#152921]">Tahfidz &amp; Tahsin (Ummi Jilid 2–5)</span>
+                      <span class="text-[#8F6B28] font-extrabold text-base">65%</span>
+                    </div>
+                    <div class="w-full h-4 bg-[#F7F1E3] rounded-full overflow-hidden">
+                      <div class="bar-fill h-full bg-[#B68D40] rounded-full" style="width: 65%;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-sm font-bold mb-1">
+                      <span class="text-[#152921]">Akhlaq &amp; Pembiasaan Diniyah</span>
+                      <span class="text-[#1B4D3E] font-extrabold text-base">60%</span>
+                    </div>
+                    <div class="w-full h-4 bg-[#E8F0EC] rounded-full overflow-hidden">
+                      <div class="bar-fill h-full bg-[#1B4D3E] rounded-full" style="width: 60%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4 p-4 rounded-xl bg-[#FDF6E7] border border-[#E6CFA3]">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-[#8F6B28] mb-1">
+                  <i class="fa-solid fa-bullseye mr-1"></i> Target Akselerasi Semester Genap
+                </p>
+                <p class="text-[13.5px] text-[#3B3322] leading-snug">
+                  Pendampingan intensif kelancaran makharijul huruf serta pengulangan rutin hafalan doa dan hadits harian bersama orang tua.
+                </p>
+              </div>
+            </div>
+
+            <!-- Right Column: Detailed Cards -->
+            <div class="col-span-7 flex flex-col gap-4 justify-between">
+              <div class="template-card p-5 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-[#133E2B] text-white flex items-center justify-center text-xl flex-shrink-0">
+                  <i class="fa-solid fa-list-check"></i>
+                </div>
+                <div>
+                  <h3 class="text-[18px] font-extrabold text-[#133E2B] mb-1">Akademik Solid (80%)</h3>
+                  <p class="text-[14.5px] text-[#3B4E46] leading-relaxed">
+                    Pemahaman materi pelajaran pada umumnya baik. Mayoritas siswa sudah mampu <strong>mengikuti instruksi guru dengan tertib</strong> dan menyelesaikan tugas pembelajaran tepat waktu.
+                  </p>
+                </div>
+              </div>
+
+              <div class="template-card p-5 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-[#B68D40] text-white flex items-center justify-center text-xl flex-shrink-0">
+                  <i class="fa-solid fa-microphone-lines"></i>
+                </div>
+                <div>
+                  <h3 class="text-[18px] font-extrabold text-[#8F6B28] mb-1">Tahfidz &amp; Tahsin Ummi Jilid 2–5 (65%)</h3>
+                  <p class="text-[14.5px] text-[#3B4E46] leading-relaxed">
+                    Siswa memiliki <strong>semangat dan antusiasme tinggi</strong> saat menyetor. Namun masih memerlukan bimbingan konsisten untuk meningkatkan <strong>kelancaran hafalan dan ketepatan makharijul huruf</strong>.
+                  </p>
+                </div>
+              </div>
+
+              <div class="template-card p-5 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-[#1B4D3E] text-white flex items-center justify-center text-xl flex-shrink-0">
+                  <i class="fa-solid fa-hand-holding-heart"></i>
+                </div>
+                <div>
+                  <h3 class="text-[18px] font-extrabold text-[#1B4D3E] mb-1">Akhlaq &amp; Pembiasaan Ibadah (60%)</h3>
+                  <p class="text-[14.5px] text-[#3B4E46] leading-relaxed">
+                    Siswa terbiasa <strong>menjawab salam dengan sopan</strong>, berdoa sebelum/sesudah kegiatan, rutin ibadah berjamaah, dan mau berbagi. Perlu penguatan pada ketuntasan hafalan doa dan hadits tertentu.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 7: CAPAIAN KELAS V (FASE C - DATA PDF LENGKAP)
+           ========================================================= -->
+      <section class="slide" data-title="7. Capaian Kelas V (Fase C)">
+        <div class="w-full h-full flex flex-col justify-between px-20 pt-10 pb-14 relative z-20">
+          <!-- Slide Header -->
+          <div class="pl-32 flex items-end justify-between border-b border-[#E2DAC6] pb-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-md bg-[#E8F0EC] text-[#133E2B] text-xs font-extrabold uppercase tracking-wider mb-1.5">
+                Fase C • Data E-Rapor Terukur
+              </span>
+              <h2 class="font-serif-title text-[34px] font-bold text-[#133E2B] leading-none">
+                Capaian Perkembangan Kelas V (Lima)
+              </h2>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#8F6B28]">Wali Kelas</p>
+              <p class="text-[18px] font-extrabold text-[#133E2B]">Nurhayati</p>
+            </div>
+          </div>
+
+          <!-- Content Grid -->
+          <div class="grid grid-cols-12 gap-6 my-auto pt-2">
+            <!-- Left Column: Exact PDF Percentages -->
+            <div class="col-span-5 template-card p-6 flex flex-col justify-between bg-white">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-sm font-extrabold uppercase tracking-wider text-[#133E2B]">Persentase Capaian (PDF)</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#E8F0EC] text-[#133E2B] text-xs font-bold">Rata-rata 84,16</span>
+                </div>
+
+                <div class="space-y-4 mt-4">
+                  <div>
+                    <div class="flex justify-between text-sm font-bold mb-1">
+                      <span class="text-[#152921]">Akademik (Rentang 76,27 – 93,55)</span>
+                      <span class="text-[#133E2B] font-extrabold text-base">84%</span>
+                    </div>
+                    <div class="w-full h-4 bg-[#E8F0EC] rounded-full overflow-hidden">
+                      <div class="bar-fill h-full bg-[#133E2B] rounded-full" style="width: 84%;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-sm font-bold mb-1">
+                      <span class="text-[#152921]">Tahfidz &amp; Tahsin (Juz 30–29 • Jilid 4–6)</span>
+                      <span class="text-[#8F6B28] font-extrabold text-base">83%</span>
+                    </div>
+                    <div class="w-full h-4 bg-[#F7F1E3] rounded-full overflow-hidden">
+                      <div class="bar-fill h-full bg-[#B68D40] rounded-full" style="width: 83%;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-sm font-bold mb-1">
+                      <span class="text-[#152921]">Akhlaq &amp; Pembiasaan (SB &amp; BSH)</span>
+                      <span class="text-[#1B4D3E] font-extrabold text-base">75%</span>
+                    </div>
+                    <div class="w-full h-4 bg-[#E8F0EC] rounded-full overflow-hidden">
+                      <div class="bar-fill h-full bg-[#1B4D3E] rounded-full" style="width: 75%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4 p-4 rounded-xl bg-[#F4F0E6] border border-[#E5DEC9]">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-[#8F6B28] mb-1">
+                  <i class="fa-solid fa-rotate mr-1"></i> Kunci Penguatan Kelas V
+                </p>
+                <p class="text-[13.5px] text-[#2B3E36] leading-snug">
+                  Menjaga <strong>muraja'ah hafalan lama</strong> agar ayat mirip tidak tertukar, serta meningkatkan kepercayaan diri &amp; volume suara saat setoran.
+                </p>
+              </div>
+            </div>
+
+            <!-- Right Column: Detailed Strengths & Challenges -->
+            <div class="col-span-7 flex flex-col gap-4 justify-between">
+              <div class="template-card p-5 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-[#133E2B] text-white flex items-center justify-center text-xl flex-shrink-0">
+                  <i class="fa-solid fa-atom"></i>
+                </div>
+                <div>
+                  <h3 class="text-[18px] font-extrabold text-[#133E2B] mb-1">Akademik Stabil (84% • Rata-rata 84,16)</h3>
+                  <p class="text-[14.5px] text-[#3B4E46] leading-relaxed">
+                    Penguasaan baik pada materi inti (<strong>Tauhid, Fiqih, PPKn, B. Indonesia, Matematika, IPAS</strong>). Catatan penguatan pada <strong>Bahasa Arab</strong> (mufrodat &amp; penyusunan kalimat) dan <strong>Bahasa Inggris</strong> (satuan takaran &amp; kalimat mandiri).
+                  </p>
+                </div>
+              </div>
+
+              <div class="template-card p-5 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-[#B68D40] text-white flex items-center justify-center text-xl flex-shrink-0">
+                  <i class="fa-solid fa-book-open-reader"></i>
+                </div>
+                <div>
+                  <h3 class="text-[18px] font-extrabold text-[#8F6B28] mb-1">Tahfidz Juz 29 &amp; Tahsin Jilid 4–6 (83%)</h3>
+                  <p class="text-[14.5px] text-[#3B4E46] leading-relaxed">
+                    Hafalan menembus <strong>Juz 30 dan Juz 29</strong> (<em>Al-Mursalat, Al-Insan, Al-Qiyamah</em>) serta Tahsin <strong>Jilid 4–6</strong>. Siswa sabar mengulang bacaan; perlu ketelitian pada <strong>huruf bertasydid, mad, waqaf, dan hukum tajwid</strong>.
+                  </p>
+                </div>
+              </div>
+
+              <div class="template-card p-5 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-[#1B4D3E] text-white flex items-center justify-center text-xl flex-shrink-0">
+                  <i class="fa-solid fa-award"></i>
+                </div>
+                <div>
+                  <h3 class="text-[18px] font-extrabold text-[#1B4D3E] mb-1">Akhlaq, Pilar Karakter &amp; Diniyah (75%)</h3>
+                  <p class="text-[14.5px] text-[#3B4E46] leading-relaxed">
+                    <strong>Ibadah, Life Skills, dan Pramuka</strong> mayoritas meraih <strong>Sangat Baik (SB)</strong>; penerapan Pilar Karakter (Pilar 9 &amp; K.4) berada pada <strong>SB &amp; BSH</strong>; hafalan Doa &amp; Hadits bernilai <em>Jayyid s.d. Mumtaz</em>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 8: CAPAIAN KELAS VI (FASE C - KESIAPAN KELULUSAN)
+           ========================================================= -->
+      <section class="slide" data-title="8. Capaian Kelas VI (Fase C)">
+        <div class="w-full h-full flex flex-col justify-between px-20 pt-10 pb-14 relative z-20">
+          <!-- Slide Header -->
+          <div class="pl-32 flex items-end justify-between border-b border-[#E2DAC6] pb-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-md bg-[#133E2B] text-[#F9F7F1] text-xs font-extrabold uppercase tracking-wider mb-1.5">
+                Fase C Akhir • Kesiapan Kelulusan
+              </span>
+              <h2 class="font-serif-title text-[34px] font-bold text-[#133E2B] leading-none">
+                Capaian Perkembangan Kelas VI (Enam)
+              </h2>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#8F6B28]">Wali Kelas</p>
+              <p class="text-[18px] font-extrabold text-[#133E2B]">Tijanul Mustafa</p>
+            </div>
+          </div>
+
+          <!-- Content Grid -->
+          <div class="grid grid-cols-12 gap-6 my-auto pt-2">
+            <!-- Left Column -->
+            <div class="col-span-5 template-card p-6 flex flex-col justify-between bg-white">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-sm font-extrabold uppercase tracking-wider text-[#133E2B]">Indikator Capaian Kelas</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#F7F1E3] text-[#8F6B28] text-xs font-bold">Estimasi Fase C</span>
+                </div>
+
+                <div class="space-y-4 mt-4">
+                  <div>
+                    <div class="flex justify-between text-sm font-bold mb-1">
+                      <span class="text-[#152921]">Akademik (Rentang 82,50 – 87,80)</span>
+                      <span class="text-[#133E2B] font-extrabold">~85%</span>
+                    </div>
+                    <div class="w-full h-3.5 bg-[#E8F0EC] rounded-full overflow-hidden">
+                      <div class="bar-fill h-full bg-[#133E2B] rounded-full" style="width: 85%;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-sm font-bold mb-1">
+                      <span class="text-[#152921]">Tahfidz Juz 29–30 &amp; Ummi Jilid 4–6</span>
+                      <span class="text-[#8F6B28] font-extrabold">~86%</span>
+                    </div>
+                    <div class="w-full h-3.5 bg-[#F7F1E3] rounded-full overflow-hidden">
+                      <div class="bar-fill h-full bg-[#B68D40] rounded-full" style="width: 86%;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-sm font-bold mb-1">
+                      <span class="text-[#152921]">Kemandirian &amp; Kehadiran (B – SB)</span>
+                      <span class="text-[#1B4D3E] font-extrabold">~88%</span>
+                    </div>
+                    <div class="w-full h-3.5 bg-[#E8F0EC] rounded-full overflow-hidden">
+                      <div class="bar-fill h-full bg-[#1B4D3E] rounded-full" style="width: 88%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-5 p-4 rounded-xl bg-[#133E2B] text-[#F9F7F1]">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-[#D4AF37] mb-1">
+                  <i class="fa-solid fa-graduation-cap mr-1"></i> Bekal Akhir Jenjang SDIT
+                </p>
+                <p class="text-[13.5px] text-[#E4ECE8] leading-snug">
+                  Menyiapkan lulusan yang tuntas tilawah Ummi, kokoh hafalan Juz 30 &amp; Juz 29, serta siap menghadapi evaluasi akhir semester genap.
+                </p>
+              </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="col-span-7 flex flex-col gap-4 justify-between">
+              <div class="template-card p-5 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-[#133E2B] text-white flex items-center justify-center text-xl flex-shrink-0">
+                  <i class="fa-solid fa-book"></i>
+                </div>
+                <div>
+                  <h3 class="text-[18px] font-extrabold text-[#133E2B] mb-1">Capaian Akademik (82,50 – 87,80)</h3>
+                  <p class="text-[14.5px] text-[#3B4E46] leading-relaxed">
+                    <strong>Titik Kuat:</strong> Unggul pada <strong>Bahasa Indonesia, Sejarah Islam, dan PAI</strong>.<br />
+                    <strong>Latihan Lanjutan:</strong> Ketelitian memahami <strong>soal cerita Matematika</strong> serta penguasaan grammar <strong>Bahasa Inggris</strong> (<em>was/were, lampau, WH-questions</em>).
+                  </p>
+                </div>
+              </div>
+
+              <div class="template-card p-5 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-[#B68D40] text-white flex items-center justify-center text-xl flex-shrink-0">
+                  <i class="fa-solid fa-quran"></i>
+                </div>
+                <div>
+                  <h3 class="text-[18px] font-extrabold text-[#8F6B28] mb-1">Tahfidz Lanjutan &amp; Tahsin Ummi 4–6</h3>
+                  <p class="text-[14.5px] text-[#3B4E46] leading-relaxed">
+                    Hafalan surat/ayat lanjutan seperti <strong>QS. Al-Insan, QS. Al-Muzzammil, dan QS. An-Nazi'at</strong> meraih predikat <strong>Jayyid s.d. Mumtaz</strong>, didukung kelancaran Tahsin pada jenjang atas <strong>Ummi Jilid 4, 5, dan 6</strong>.
+                  </p>
+                </div>
+              </div>
+
+              <div class="template-card p-5 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-[#1B4D3E] text-white flex items-center justify-center text-xl flex-shrink-0">
+                  <i class="fa-solid fa-laptop-code"></i>
+                </div>
+                <div>
+                  <h3 class="text-[18px] font-extrabold text-[#1B4D3E] mb-1">Keterampilan, Sikap &amp; Kedisiplinan</h3>
+                  <p class="text-[14.5px] text-[#3B4E46] leading-relaxed">
+                    Kegiatan <strong>Komputer, Keterampilan Tangan, dan Pramuka</strong> bernilai <strong>Baik (B) – Sangat Baik (SB)</strong> dengan tingkat kehadiran sangat terjaga (ketidakhadiran rendah, hanya 3–5 hari pada sampel terdata).
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 9: GRAFIK PERBANDINGAN & EVALUASI LINTAS KELAS (I – VI)
+           ========================================================= -->
+      <section class="slide" data-title="9. Perbandingan Lintas Kelas I – VI">
+        <div class="w-full h-full flex flex-col justify-between px-20 pt-10 pb-14 relative z-20">
+          <!-- Slide Header -->
+          <div class="pl-32 flex items-end justify-between border-b border-[#E2DAC6] pb-3.5">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-md bg-[#F7F1E3] text-[#8F6B28] text-xs font-extrabold uppercase tracking-wider mb-1">
+                Analisis Sekolah • Semester Ganjil 2026/2027
+              </span>
+              <h2 class="font-serif-title text-[32px] font-bold text-[#133E2B] leading-none">
+                Perbandingan Capaian Lintas Kelas (Kelas I – VI)
+              </h2>
+            </div>
+            <!-- Legend -->
+            <div class="flex items-center gap-4 text-xs font-bold">
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-sm bg-[#133E2B] inline-block"></span> Akademik</span>
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-sm bg-[#B68D40] inline-block"></span> Tahfidz &amp; Tahsin</span>
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-sm bg-[#4E7A67] inline-block"></span> Akhlaq &amp; Pembiasaan</span>
+            </div>
+          </div>
+
+          <!-- Chart + Evaluation Summary -->
+          <div class="grid grid-cols-12 gap-6 my-auto pt-2">
+            <!-- Left 7 Cols: Interactive SVG Grouped Bar Chart -->
+            <div class="col-span-7 template-card p-5 flex flex-col justify-between bg-white">
+              <div class="flex items-center justify-between mb-1">
+                <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#133E2B]">
+                  Grafik Persentase Capaian Per Jenjang Kelas
+                </h3>
+                <span class="text-xs text-[#5B6E65]">*Kelas II, IV, V berbasis persentase terukur; I, III, VI estimasi konversi rata-rata</span>
+              </div>
+
+              <div id="comparison-chart-slot" class="w-full h-[310px] flex items-center justify-center">
+                <!-- Sharp SVG Grouped Bar Chart rendered by JS -->
+              </div>
+            </div>
+
+            <!-- Right 5 Cols: Executive Evaluation Takeaways -->
+            <div class="col-span-5 flex flex-col gap-3.5 justify-between">
+              <div class="template-card p-4 border-l-4 border-l-[#133E2B]">
+                <h4 class="text-[15px] font-extrabold text-[#133E2B] mb-1">
+                  <i class="fa-solid fa-chart-line mr-1.5 text-[#B68D40]"></i> 1. Akademik Merata di Atas 80%
+                </h4>
+                <p class="text-[13.5px] text-[#3B4E46] leading-snug">
+                  Seluruh jenjang menunjukkan penguasaan materi inti yang kuat (80% – 87%). Penguatan difokuskan pada literasi bahasa asing (Arab &amp; Inggris) serta pemecahan masalah Matematika.
+                </p>
+              </div>
+
+              <div class="template-card p-4 border-l-4 border-l-[#B68D40]">
+                <h4 class="text-[15px] font-extrabold text-[#8F6B28] mb-1">
+                  <i class="fa-solid fa-quran mr-1.5 text-[#133E2B]"></i> 2. Akselerasi Tahfidz &amp; Ummi
+                </h4>
+                <p class="text-[13.5px] text-[#3B4E46] leading-snug">
+                  Kelas II mencatat capaian tertinggi (90%), sementara Kelas V &amp; VI sukses menembus Juz 29 dan Ummi Jilid 4–6. Kelas IV menjadi prioritas pendampingan makharijul huruf.
+                </p>
+              </div>
+
+              <div class="template-card p-4 border-l-4 border-l-[#1B4D3E]">
+                <h4 class="text-[15px] font-extrabold text-[#1B4D3E] mb-1">
+                  <i class="fa-solid fa-users-rays mr-1.5 text-[#B68D40]"></i> 3. Pembiasaan Adab &amp; Kehadiran
+                </h4>
+                <p class="text-[13.5px] text-[#3B4E46] leading-snug">
+                  Kegiatan Ibadah, Pramuka, dan Life Skills dominan Sangat Baik (SB). Sekolah mengajak orang tua menjaga konsistensi kehadiran siswa di semester genap.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 10 (BARU — MATERI PARENTING 1): QS. AL-FURQAN: 74
+           ========================================================= -->
+      <section class="slide" data-title="10. Parenting: Doa Qurrota A'yun">
+        <div class="w-full h-full flex flex-col justify-between px-20 pt-10 pb-14 relative z-20">
+          <!-- Slide Header -->
+          <div class="pl-32 flex items-end justify-between border-b border-[#E2DAC6] pb-3.5">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-md bg-[#F7F1E3] text-[#8F6B28] text-xs font-extrabold uppercase tracking-wider mb-1">
+                Materi Parenting 1 • Refleksi Al-Qur'an
+              </span>
+              <h2 class="font-serif-title text-[32px] font-bold text-[#0B3B24] leading-none">
+                Memaknai Doa Qurrota A'yun (QS. Al-Furqan: 74)
+              </h2>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-bold text-[#B89242]">Keluarga Qur'ani &amp; Teladan</p>
+            </div>
+          </div>
+
+          <!-- Highlight Arabic Calligraphy Card -->
+          <div class="template-card px-8 py-5 text-center my-auto border-2 border-[#B89242]/50 bg-gradient-to-br from-[#FFFFFF] via-[#FAF8F2] to-[#F4EFE4]">
+            <p class="font-arabic text-[34px] font-bold text-[#0B3B24] leading-[1.85] tracking-wide mb-2" dir="rtl">
+              رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا
+            </p>
+            <p class="text-[15px] italic font-semibold text-[#8F6B28] mb-2">
+              "Rabbana hab lana min azwajina wa dzurriyyatina qurrata a'yun, waj'alna lil muttaqina imama."
+            </p>
+            <div class="w-20 h-0.5 bg-[#B89242] mx-auto mb-2.5"></div>
+            <p class="text-[15px] text-[#2B3E36] max-w-[920px] mx-auto leading-relaxed">
+              <strong>Artinya:</strong> "Ya Tuhan kami, anugerahkanlah kepada kami pasangan kami dan keturunan kami sebagai <em>penyenang hati (kami)</em>, dan jadikanlah kami <em>pemimpin bagi orang-orang yang bertakwa</em>."
+            </p>
+          </div>
+
+          <!-- 3 Deep Meaning Cards -->
+          <div class="grid grid-cols-3 gap-5">
+            <div class="template-card p-5 border-t-4 border-t-[#0B3B24]">
+              <div class="w-10 h-10 rounded-xl bg-[#0B3B24] text-[#FDE68A] flex items-center justify-center text-lg mb-3">
+                <i class="fa-solid fa-eye"></i>
+              </div>
+              <h3 class="text-[16px] font-extrabold text-[#0B3B24] mb-1.5">1. Qurrota A'yun (Penyejuk Hati)</h3>
+              <p class="text-[13.5px] text-[#3B4E46] leading-relaxed">
+                Anak yang taat kepada Allah, shalih, beradab mulia, dan membawa ketenangan serta kesejukan saat dipandang kedua orang tuanya.
+              </p>
+            </div>
+
+            <div class="template-card p-5 border-t-4 border-t-[#B89242]">
+              <div class="w-10 h-10 rounded-xl bg-[#B89242] text-white flex items-center justify-center text-lg mb-3">
+                <i class="fa-solid fa-person-rays"></i>
+              </div>
+              <h3 class="text-[16px] font-extrabold text-[#8F6B28] mb-1.5">2. Teladan Orang Tua (Imama)</h3>
+              <p class="text-[13.5px] text-[#3B4E46] leading-relaxed">
+                Doa ini diawali <em>"hab lana"</em> &amp; diakhiri <em>"imama"</em> — mendidik anak dimulai dari memperbaiki diri sendiri sebagai imam dan keteladanan.
+              </p>
+            </div>
+
+            <div class="template-card p-5 border-t-4 border-t-[#165236]">
+              <div class="w-10 h-10 rounded-xl bg-[#165236] text-white flex items-center justify-center text-lg mb-3">
+                <i class="fa-solid fa-hands-praying"></i>
+              </div>
+              <h3 class="text-[16px] font-extrabold text-[#165236] mb-1.5">3. Ikhtiar &amp; Tawakkal</h3>
+              <p class="text-[13.5px] text-[#3B4E46] leading-relaxed">
+                Doa tulus orang tua di setiap sujud adalah kekuatan utama yang menembus langit — melampaui sekadar deretan nilai angka di rapor.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 11 (BARU — MATERI PARENTING 2): PERAN ORANG TUA VS GURU
+           ========================================================= -->
+      <section class="slide" data-title="11. Parenting: Peran Orang Tua di Rumah">
+        <div class="w-full h-full flex flex-col justify-between px-20 pt-10 pb-14 relative z-20">
+          <!-- Slide Header -->
+          <div class="pl-32 flex items-end justify-between border-b border-[#E2DAC6] pb-3.5">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-md bg-[#E8F0EC] text-[#0B3B24] text-xs font-extrabold uppercase tracking-wider mb-1">
+                Materi Parenting 2 • Madrasah Pertama
+              </span>
+              <h2 class="font-serif-title text-[31px] font-bold text-[#0B3B24] leading-none">
+                Peran Orang Tua di Rumah Melebihi Peran Guru di Sekolah
+              </h2>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-bold text-[#8F6B28]">"Al-Ummu Madrasatul Ula"</p>
+            </div>
+          </div>
+
+          <!-- Visual Time Comparison (School ~6-7h vs Home ~17-18h) -->
+          <div class="template-card p-6 bg-white my-auto">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#0B3B24]">
+                <i class="fa-solid fa-clock mr-1.5 text-[#B89242]"></i> Proporsi Waktu Anak dalam Sehari (24 Jam)
+              </h3>
+              <span class="text-xs font-semibold text-[#556960]">Rumah memiliki hampir 3x lebih banyak waktu pembentukan karakter</span>
+            </div>
+
+            <!-- Stacked Comparison Bar -->
+            <div class="w-full h-16 rounded-2xl overflow-hidden flex shadow-inner border border-[#E2DAC6]">
+              <!-- School Segment (27%) -->
+              <div class="bg-[#165236] text-white flex flex-col items-center justify-center px-3" style="width: 27%;">
+                <span class="text-[17px] font-extrabold leading-tight">~6 – 7 Jam / Hari</span>
+                <span class="text-[11px] font-semibold text-[#D1E5DB]">Di Sekolah (≈27%)</span>
+              </div>
+              <!-- Home Segment (73%) -->
+              <div class="bg-gradient-to-r from-[#B89242] to-[#9E772E] text-white flex flex-col items-center justify-center px-4" style="width: 73%;">
+                <span class="text-[20px] font-extrabold leading-tight">~17 – 18 Jam / Hari — DI RUMAH (≈73%)</span>
+                <span class="text-[12px] font-semibold text-[#FEF3C7]">Madrasah Pertama: Pembentukan Iman, Karakter, Adab &amp; Kasih Sayang</span>
+              </div>
+            </div>
+
+            <!-- Legend / Focus Labels below bar -->
+            <div class="grid grid-cols-12 gap-4 mt-4 pt-3 border-t border-[#F0ECE1]">
+              <div class="col-span-4 flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-[#E8F0EC] text-[#0B3B24] flex items-center justify-center text-base flex-shrink-0">
+                  <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-extrabold text-[#0B3B24]">Fokus Sekolah</p>
+                  <p class="text-xs text-[#4A5E55]">Transfer ilmu &amp; pembiasaan terstruktur</p>
+                </div>
+              </div>
+              <div class="col-span-8 flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-[#F7F1E3] text-[#8F6B28] flex items-center justify-center text-base flex-shrink-0">
+                  <i class="fa-solid fa-house-chimney-user"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-extrabold text-[#8F6B28]">Fokus Rumah (Orang Tua)</p>
+                  <p class="text-xs text-[#4A5E55]">Menumbuhkan iman, menanamkan rasa aman, teladan sholat, adab, serta penguatan muraja'ah harian</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Key Takeaways -->
+          <div class="grid grid-cols-3 gap-5">
+            <div class="template-card p-5 flex items-start gap-3.5 border-l-4 border-l-[#0B3B24]">
+              <div class="w-9 h-9 rounded-lg bg-[#0B3B24] text-[#FDE68A] flex items-center justify-center text-sm font-extrabold flex-shrink-0">
+                01
+              </div>
+              <div>
+                <h4 class="text-[15px] font-extrabold text-[#0B3B24] mb-1">Pendidik Sepanjang Hayat</h4>
+                <p class="text-[13px] text-[#3B4E46] leading-snug">
+                  Guru adalah fasilitator sementara di jenjang sekolah, sedangkan orang tua adalah pendidik sejati sepanjang hayat anak.
+                </p>
+              </div>
+            </div>
+
+            <div class="template-card p-5 flex items-start gap-3.5 border-l-4 border-l-[#B89242]">
+              <div class="w-9 h-9 rounded-lg bg-[#B89242] text-white flex items-center justify-center text-sm font-extrabold flex-shrink-0">
+                02
+              </div>
+              <div>
+                <h4 class="text-[15px] font-extrabold text-[#8F6B28] mb-1">Anak Meniru, Bukan Mendengar</h4>
+                <p class="text-[13px] text-[#3B4E46] leading-snug">
+                  Anak lebih banyak merekam &amp; meniru kebiasaan nyata di rumah daripada sekadar mendengar nasihat di dalam kelas.
+                </p>
+              </div>
+            </div>
+
+            <div class="template-card p-5 flex items-start gap-3.5 border-l-4 border-l-[#165236]">
+              <div class="w-9 h-9 rounded-lg bg-[#165236] text-white flex items-center justify-center text-sm font-extrabold flex-shrink-0">
+                03
+              </div>
+              <div>
+                <h4 class="text-[15px] font-extrabold text-[#165236] mb-1">Kehangatan Pendampingan</h4>
+                <p class="text-[13px] text-[#3B4E46] leading-snug">
+                  Keberhasilan muraja'ah Tahfidz, sholat, dan adab sangat ditentukan oleh kehangatan pendampingan orang tua di rumah.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 12: SINERGI ORANG TUA & GURU (PENUTUP)
+           ========================================================= -->
+      <section class="slide" data-title="12. Sinergi Orang Tua & Guru">
+        <div class="w-full h-full flex flex-col justify-between px-20 pt-10 pb-14 relative z-20">
+          <!-- Slide Header -->
+          <div class="pl-32 flex items-end justify-between border-b border-[#E2DAC6] pb-3.5">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-md bg-[#0B3B24] text-[#FAF8F2] text-xs font-extrabold uppercase tracking-wider mb-1">
+                Komitmen Semester Genap • Penutup
+              </span>
+              <h2 class="font-serif-title text-[34px] font-bold text-[#0B3B24] leading-none">
+                Sinergi Orang Tua &amp; Guru Mendidik Generasi Qur'ani
+              </h2>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-bold text-[#8F6B28]">Quranic • Leadership • Entrepreneur</p>
+            </div>
+          </div>
+
+          <!-- 4 Pillars of Home-School Collaboration -->
+          <div class="grid grid-cols-2 gap-4 my-auto pt-2">
+            <div class="template-card p-5 flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-[#0B3B24] text-[#FAF8F2] flex items-center justify-center text-xl flex-shrink-0">
+                <i class="fa-solid fa-comments"></i>
+              </div>
+              <div>
+                <h3 class="text-[17px] font-extrabold text-[#0B3B24] mb-1">1. Komunikasi Terbuka dengan Wali Kelas</h3>
+                <p class="text-[14px] text-[#3B4E46] leading-snug">
+                  Saling bertukar kabar perkembangan belajar, kesehatan, serta tantangan ananda agar penanganan di sekolah dan rumah berjalan seirama.
+                </p>
+              </div>
+            </div>
+
+            <div class="template-card p-5 flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-[#B89242] text-white flex items-center justify-center text-xl flex-shrink-0">
+                <i class="fa-solid fa-book-quran"></i>
+              </div>
+              <div>
+                <h3 class="text-[17px] font-extrabold text-[#8F6B28] mb-1">2. Rutinitas Muraja'ah &amp; Tilawah di Rumah</h3>
+                <p class="text-[14px] text-[#3B4E46] leading-snug">
+                  Menyediakan waktu khusus setiap hari untuk mengulang hafalan lama, melancarkan bacaan Ummi, serta menjaga ketelitian <em>mad</em> &amp; <em>makhraj</em>.
+                </p>
+              </div>
+            </div>
+
+            <div class="template-card p-5 flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-[#165236] text-white flex items-center justify-center text-xl flex-shrink-0">
+                <i class="fa-solid fa-hands-praying"></i>
+              </div>
+              <div>
+                <h3 class="text-[17px] font-extrabold text-[#165236] mb-1">3. Keteladanan Adab &amp; Sholat</h3>
+                <p class="text-[14px] text-[#3B4E46] leading-snug">
+                  Menyelaraskan pembiasaan sholat lima waktu, doa harian, tutur kata santun, serta kedisiplinan waktu bersama Ayah dan Bunda di rumah.
+                </p>
+              </div>
+            </div>
+
+            <div class="template-card p-5 flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-[#6B3E23] text-white flex items-center justify-center text-xl flex-shrink-0">
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <div>
+                <h3 class="text-[17px] font-extrabold text-[#6B3E23] mb-1">4. Apresiasi Usaha Anak, Bukan Sekadar Angka</h3>
+                <p class="text-[14px] text-[#3B4E46] leading-snug">
+                  Merayakan proses perjuangan, kejujuran, dan kemajuan kecil ananda hari ini dengan pelukan dan doa terbaik dari orang tua.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Closing Gratitude & Principal Signature Banner -->
+          <div class="synergy-banner rounded-2xl px-8 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <div class="w-11 h-11 rounded-full bg-[#0B3B24] text-[#D4AF37] flex items-center justify-center text-lg flex-shrink-0">
+                <i class="fa-solid fa-heart"></i>
+              </div>
+              <div>
+                <p class="font-serif-title text-[18px] font-bold text-[#0B3B24]">
+                  Jazakumullahu Khairan Katsiran atas Kepercayaan &amp; Sinergi Ayah Bunda
+                </p>
+                <p class="text-xs text-[#4A5E55]">
+                  "Semoga setiap langkah pendampingan kita menjadi amal jariyah dalam melahirkan generasi Qur'ani yang berilmu dan berakhlaq mulia."
+                </p>
+              </div>
+            </div>
+            <div class="text-right flex-shrink-0 pl-6 border-l border-[#E2DAC6]">
+              <p class="text-sm font-extrabold text-[#0B3B24]">Muhammad Ikram Jundulloh, S.Kom</p>
+              <p class="text-xs font-semibold text-[#8F6B28]">Kepala SDIT Tarbiyatul Ummah</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         FLOATING PRESENTATION NAVIGATION BAR
+         ========================================================= -->
+    <div id="controls-bar">
+      <button id="btn-prev" class="ctrl-btn" onclick="prevSlide()" title="Slide Sebelumnya (Panah Kiri)">
+        <i class="fa-solid fa-chevron-left"></i>
+        <span>Sebelumnya</span>
+      </button>
+
+      <button
+        id="btn-overview"
+        class="ctrl-btn bg-white/10 px-4"
+        onclick="toggleOverview()"
+        title="Daftar Semua Slide (Tombol G)"
+      >
+        <i class="fa-solid fa-table-cells-large text-[#FDE68A]"></i>
+        <span id="slide-counter">1 / 12</span>
+      </button>
+
+      <button id="btn-next" class="ctrl-btn" onclick="nextSlide()" title="Slide Berikutnya (Panah Kanan / Spasi)">
+        <span>Berikutnya</span>
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+      <div class="w-px h-5 bg-white/20 mx-1"></div>
+
+      <button id="btn-fullscreen" class="ctrl-btn" onclick="toggleFullscreen()" title="Layar Penuh Proyektor (Tombol F)">
+        <i class="fa-solid fa-expand"></i>
+        <span>Layar Penuh</span>
+      </button>
+    </div>
+
+    <!-- =========================================================
+         QUICK SLIDE JUMP / OVERVIEW MODAL
+         ========================================================= -->
+    <div id="overview-modal" onclick="if(event.target === this) toggleOverview()">
+      <div class="bg-[#F9F7F1] border-2 border-[#B68D40] rounded-2xl max-w-4xl w-full p-7 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-[#E2DAC6] pb-4 mb-5">
+          <div>
+            <h3 class="font-serif-title text-2xl font-bold text-[#133E2B]">Daftar Slide Presentasi</h3>
+            <p class="text-xs text-[#556960]">Pilih slide untuk langsung melompat ke halaman tersebut</p>
+          </div>
+          <button
+            onclick="toggleOverview()"
+            class="w-9 h-9 rounded-full bg-[#133E2B] text-white flex items-center justify-center hover:bg-[#1B4D3E]"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div id="overview-list" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VANILLA JAVASCRIPT: LOGO SVG, CHARTS, NAVIGATION & SCALING
+       ========================================================= -->
+  <script>
+    /**
+     * 1. RAZOR-SHARP SVG REPLICA OF SDIT TARBIYATUL UMMAH LOGO
+     * Matches Gemini_Generated_Image_pzc5xkpzc5xkpzc5.jfif
+     */
+    function getSchoolLogoSVG() {
+      const uid = 'logo-' + Math.random().toString(36).substring(2, 8);
+      return `
+        <svg viewBox="0 0 400 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Curved text path for QURANIC - LEADERSHIP - ENTERPRENEUR -->
+            <path id="${uid}-arc" d="M 74,205 A 126,126 0 1,1 326,205" />
+          </defs>
+
+          <!-- White Circle Base & Gold Outer Ring -->
+          <circle cx="200" cy="200" r="192" fill="#FFFFFF" stroke="#B68D40" stroke-width="5.5" />
+          <circle cx="200" cy="200" r="183" fill="none" stroke="#B68D40" stroke-width="1.2" opacity="0.55" />
+
+          <!-- Arched Motto Text -->
+          <text fill="#A87E32" font-family="'Cinzel', 'Lora', serif" font-size="18.2" font-weight="700" letter-spacing="1.4">
+            <textPath href="#${uid}-arc" startOffset="50%" text-anchor="middle">
+              QURANIC - LEADERSHIP - ENTERPRENEUR
+            </textPath>
+          </text>
+
+          <!-- Three Gold Stars Above Shield -->
+          <g fill="#B68D40">
+            <!-- Center Larger Star -->
+            <polygon points="200,90 204.5,100 215,101 207,108 209.5,118 200,112.5 190.5,118 193,108 185,101 195.5,100" />
+            <!-- Left Star -->
+            <polygon points="172,102 175.2,109 183,109.8 177,114.8 178.8,122 172,118 165.2,122 167,114.8 161,109.8 168.8,109" />
+            <!-- Right Star -->
+            <polygon points="228,102 231.2,109 239,109.8 233,114.8 234.8,122 228,118 221.2,122 223,114.8 217,109.8 224.8,109" />
+          </g>
+
+          <!-- Central Shield Crest -->
+          <g transform="translate(0, 4)">
+            <!-- Shield Outline & White Fill -->
+            <path d="M 148,125 Q 200,119 252,125 L 252,182 Q 252,226 200,246 Q 148,226 148,182 Z"
+                  fill="#FFFFFF" stroke="#6B3E23" stroke-width="4.5" />
+            <!-- Brown Top Header Band on Shield -->
+            <path d="M 149.5,126.5 Q 200,120.5 250.5,126.5 L 250.5,152 L 149.5,152 Z"
+                  fill="#6B3E23" />
+
+            <!-- Open Qur'an / Book inside Shield -->
+            <g transform="translate(200, 182)">
+              <!-- Book Cover Base -->
+              <path d="M -42,-14 Q -20,-22 0,-12 Q 20,-22 42,-14 L 36,18 Q 18,10 0,18 Q -18,10 -36,18 Z"
+                    fill="#6B3E23" />
+              <!-- Left Page -->
+              <path d="M -37,-16 Q -18,-23 0,-13 L 0,13 Q -18,5 -32,13 Z"
+                    fill="#FFFFFF" stroke="#6B3E23" stroke-width="2" />
+              <!-- Right Page -->
+              <path d="M 37,-16 Q 18,-23 0,-13 L 0,13 Q 18,5 32,13 Z"
+                    fill="#FFFFFF" stroke="#6B3E23" stroke-width="2" />
+              <!-- Page Text Lines -->
+              <g stroke="#8F6B28" stroke-width="1.4" stroke-linecap="round">
+                <line x1="-27" y1="-9" x2="-9" y2="-6" />
+                <line x1="-26" y1="-3" x2="-9" y2="0" />
+                <line x1="-25" y1="3" x2="-9" y2="6" />
+                <line x1="9" y1="-6" x2="27" y2="-9" />
+                <line x1="9" y1="0" x2="26" y2="-3" />
+                <line x1="9" y1="6" x2="25" y2="3" />
+              </g>
+            </g>
+
+            <!-- Graduation Cap Below Book -->
+            <g transform="translate(200, 217)" fill="#6B3E23">
+              <polygon points="0,-9 21,-1 0,7 -21,-1" />
+              <path d="M -11,3 L -11,9 Q 0,14 11,9 L 11,3 L 0,8 Z" />
+              <line x1="19" y1="0" x2="19" y2="11" stroke="#B68D40" stroke-width="2" />
+              <circle cx="19" cy="12" r="2" fill="#B68D40" />
+            </g>
+          </g>
+
+          <!-- Olive / Laurel Wreath Branches (Left & Right) -->
+          <g fill="#B68D40" stroke="#B68D40" stroke-width="2" stroke-linecap="round">
+            <!-- Left Stem -->
+            <path d="M 176,256 Q 124,225 128,132" fill="none" stroke-width="2.5" />
+            <!-- Left Leaves -->
+            <ellipse cx="122" cy="134" rx="4" ry="10" transform="rotate(-15 122 134)" />
+            <ellipse cx="134" cy="144" rx="4" ry="10" transform="rotate(28 134 144)" />
+            <ellipse cx="118" cy="158" rx="4" ry="10" transform="rotate(-28 118 158)" />
+            <ellipse cx="134" cy="168" rx="4" ry="10" transform="rotate(28 134 168)" />
+            <ellipse cx="119" cy="184" rx="4" ry="10" transform="rotate(-32 119 184)" />
+            <ellipse cx="136" cy="193" rx="4" ry="10" transform="rotate(25 136 193)" />
+            <ellipse cx="124" cy="209" rx="4" ry="10" transform="rotate(-38 124 209)" />
+            <ellipse cx="142" cy="216" rx="4" ry="10" transform="rotate(20 142 216)" />
+            <ellipse cx="133" cy="232" rx="4" ry="10" transform="rotate(-45 133 232)" />
+            <ellipse cx="152" cy="236" rx="4" ry="10" transform="rotate(15 152 236)" />
+
+            <!-- Right Stem -->
+            <path d="M 224,256 Q 276,225 272,132" fill="none" stroke-width="2.5" />
+            <!-- Right Leaves -->
+            <ellipse cx="278" cy="134" rx="4" ry="10" transform="rotate(15 278 134)" />
+            <ellipse cx="266" cy="144" rx="4" ry="10" transform="rotate(-28 266 144)" />
+            <ellipse cx="282" cy="158" rx="4" ry="10" transform="rotate(28 282 158)" />
+            <ellipse cx="266" cy="168" rx="4" ry="10" transform="rotate(-28 266 168)" />
+            <ellipse cx="281" cy="184" rx="4" ry="10" transform="rotate(32 281 184)" />
+            <ellipse cx="264" cy="193" rx="4" ry="10" transform="rotate(-25 264 193)" />
+            <ellipse cx="276" cy="209" rx="4" ry="10" transform="rotate(38 276 209)" />
+            <ellipse cx="258" cy="216" rx="4" ry="10" transform="rotate(-20 258 216)" />
+            <ellipse cx="267" cy="232" rx="4" ry="10" transform="rotate(45 267 232)" />
+            <ellipse cx="248" cy="236" rx="4" ry="10" transform="rotate(-15 248 236)" />
+          </g>
+
+          <!-- Bottom Ribbon Banner & Fleur-de-lis -->
+          <g transform="translate(200, 264)">
+            <path d="M -68,-6 L -34,-12 L -28,6 L -64,12 L -56,3 Z" fill="#FFFFFF" stroke="#B68D40" stroke-width="2" />
+            <path d="M 68,-6 L 34,-12 L 28,6 L 64,12 L 56,3 Z" fill="#FFFFFF" stroke="#B68D40" stroke-width="2" />
+            <path d="M -36,-10 Q 0,-16 36,-10 L 32,8 Q 0,2 -32,8 Z" fill="#FFFFFF" stroke="#B68D40" stroke-width="2.2" />
+            <!-- Small Gold Emblem on Ribbon -->
+            <path d="M 0,-7 C 3,-2 6,0 0,5 C -6,0 -3,-2 0,-7 Z" fill="#B68D40" />
+            <circle cx="-6" cy="1" r="1.8" fill="#B68D40" />
+            <circle cx="6" cy="1" r="1.8" fill="#B68D40" />
+          </g>
+
+          <!-- School Name & Location Text -->
+          <text x="200" y="312" text-anchor="middle" fill="#A87E32" font-family="'Lora', serif" font-size="22.5" font-weight="700" letter-spacing="0.5">
+            SDIT TARBIYATUL UMMAH
+          </text>
+          <text x="200" y="338" text-anchor="middle" fill="#A87E32" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="700" letter-spacing="1.2">
+            PAMIJAHAN BOGOR
+          </text>
+        </svg>
+      `;
+    }
+
+    /**
+     * 2. DATA MODEL FOR ALL 6 CLASSES (FROM REPORT CARD PDFs)
+     */
+    const classOverviewData = [
+      {
+        label: 'KELAS I',
+        wali: 'Siti Nurkholisoh, S.Pd.',
+        slideIndex: 2, // Slide 3
+        icon: 'fa-book-open',
+        badgeIcon: 'fa-star',
+        akademik: 87,
+        tahfidz: 88,
+        akhlaq: 82,
+        ringPct: 86,
+        summary: 'Nilai 80,8–93,7 • Juz 30 & Ummi 1–2'
+      },
+      {
+        label: 'KELAS II',
+        wali: 'Siti Maesaroh, S.Pd.',
+        slideIndex: 3, // Slide 4
+        icon: 'fa-book-open',
+        badgeIcon: 'fa-star',
+        akademik: 87,
+        tahfidz: 90,
+        akhlaq: 77,
+        ringPct: 85,
+        summary: 'Akademik 87% • Tahfidz/Ummi 90%'
+      },
+      {
+        label: 'KELAS III',
+        wali: 'Marhamatul Awaliyah, S.Pd.',
+        slideIndex: 4, // Slide 5
+        icon: 'fa-book-open',
+        badgeIcon: 'fa-certificate',
+        akademik: 84,
+        tahfidz: 80,
+        akhlaq: 80,
+        ringPct: 81,
+        summary: 'Nilai 75,7–93,3 • Juz 30 & Ummi 2–3'
+      },
+      {
+        label: 'KELAS IV',
+        wali: 'Julianissa Putri Utami, S.Pd.',
+        slideIndex: 5, // Slide 6
+        icon: 'fa-graduation-cap',
+        badgeIcon: 'fa-award',
+        akademik: 80,
+        tahfidz: 65,
+        akhlaq: 60,
+        ringPct: 68,
+        summary: 'Akademik 80% • Ummi Jilid 2–5 (65%)'
+      },
+      {
+        label: 'KELAS V',
+        wali: 'Nurhayati',
+        slideIndex: 6, // Slide 7
+        icon: 'fa-graduation-cap',
+        badgeIcon: 'fa-medal',
+        akademik: 84,
+        tahfidz: 83,
+        akhlaq: 75,
+        ringPct: 81,
+        summary: 'Akademik 84% • Juz 30–29 & Jilid 4–6'
+      },
+      {
+        label: 'KELAS VI',
+        wali: 'Tijanul Mustafa',
+        slideIndex: 7, // Slide 8
+        icon: 'fa-graduation-cap',
+        badgeIcon: 'fa-book-quran',
+        akademik: 85,
+        tahfidz: 86,
+        akhlaq: 88,
+        ringPct: 86,
+        summary: 'Nilai 82,5–87,8 • Siap Kelulusan'
+      }
+    ];
+
+    /**
+     * Render 6 Cards in Slide 2 (Faithful to template d59cf6a7.jpeg)
+     */
+    function renderOverviewCards() {
+      const grid = document.getElementById('overview-cards-grid');
+      if (!grid) return;
+
+      const radius = 28;
+      const circumference = 2 * Math.PI * radius;
+
+      grid.innerHTML = classOverviewData
+        .map((c) => {
+          const offset = circumference - (c.ringPct / 100) * circumference;
+          return `
+            <div
+              onclick="goToSlide(${c.slideIndex})"
+              class="template-card template-card-clickable p-4 cursor-pointer flex flex-col justify-between"
+            >
+              <!-- Card Title -->
+              <div class="flex items-center justify-between border-b border-[#EFECE2] pb-1.5 mb-2.5">
+                <h3 class="text-[18px] font-extrabold text-[#133E2B] tracking-wide">${c.label}</h3>
+                <span class="text-[11px] font-semibold text-[#64766E] truncate max-w-[175px]">${c.wali}</span>
+              </div>
+
+              <!-- Middle Visuals (Top Bar + Left Icon + Center Mini Bars + Right Donut) -->
+              <div class="flex items-center justify-between gap-2.5">
+                <!-- Left Icon Column -->
+                <div class="flex flex-col items-center justify-between gap-2.5 text-[#133E2B] w-9 flex-shrink-0">
+                  <div class="w-8 h-8 rounded-lg bg-[#E8F0EC] flex items-center justify-center text-[#133E2B] text-sm">
+                    <i class="fa-solid ${c.icon}"></i>
+                  </div>
+                  <div class="w-8 h-8 rounded-lg bg-[#F7F1E3] flex items-center justify-center text-[#B68D40] text-sm">
+                    <i class="fa-solid ${c.badgeIcon}"></i>
+                  </div>
+                </div>
+
+                <!-- Center Progress Bars & Mini Vertical Chart -->
+                <div class="flex-1 flex flex-col gap-2">
+                  <!-- Top Overall Pill Bar -->
+                  <div class="w-full h-3 bg-[#E6E8E6] rounded-full overflow-hidden flex">
+                    <div style="width: ${c.akademik}%" class="h-full bg-[#133E2B]"></div>
+                    <div style="width: ${Math.max(0, 100 - c.akademik - 8)}%" class="h-full bg-[#B68D40]"></div>
+                  </div>
+
+                  <!-- Bottom Row: 3 Mini Horizontal Bars + 4 Mini Vertical Columns -->
+                  <div class="flex items-end justify-between gap-2 pt-0.5">
+                    <div class="flex-1 space-y-1.5">
+                      <div class="flex items-center gap-1.5">
+                        <div class="w-full h-1.5 bg-[#E6E8E6] rounded-full overflow-hidden">
+                          <div style="width: ${c.akademik}%" class="h-full bg-[#B68D40]"></div>
+                        </div>
+                        <span class="text-[10px] font-bold text-[#133E2B] w-6 text-right">${c.akademik}%</span>
+                      </div>
+                      <div class="flex items-center gap-1.5">
+                        <div class="w-full h-1.5 bg-[#E6E8E6] rounded-full overflow-hidden">
+                          <div style="width: ${c.tahfidz}%" class="h-full bg-[#1B4D3E]"></div>
+                        </div>
+                        <span class="text-[10px] font-bold text-[#8F6B28] w-6 text-right">${c.tahfidz}%</span>
+                      </div>
+                      <div class="flex items-center gap-1.5">
+                        <div class="w-full h-1.5 bg-[#E6E8E6] rounded-full overflow-hidden">
+                          <div style="width: ${c.akhlaq}%" class="h-full bg-[#4E7A67]"></div>
+                        </div>
+                        <span class="text-[10px] font-bold text-[#4A5E55] w-6 text-right">${c.akhlaq}%</span>
+                      </div>
+                    </div>
+
+                    <!-- Mini 4-Bar Vertical Chart matching template icon -->
+                    <div class="flex items-end gap-1 h-9 border-b border-l border-[#133E2B] px-1 pt-1 flex-shrink-0">
+                      <div style="height: ${Math.round(c.akhlaq * 0.32)}px" class="w-1.5 bg-[#133E2B] rounded-t-[1px]"></div>
+                      <div style="height: ${Math.round(c.tahfidz * 0.34)}px" class="w-1.5 bg-[#B68D40] rounded-t-[1px]"></div>
+                      <div style="height: ${Math.round(c.akademik * 0.34)}px" class="w-1.5 bg-[#1B4D3E] rounded-t-[1px]"></div>
+                      <div style="height: ${Math.round(c.ringPct * 0.36)}px" class="w-1.5 bg-[#9E7732] rounded-t-[1px]"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Donut Progress Ring -->
+                <div class="relative w-[70px] h-[70px] flex items-center justify-center flex-shrink-0">
+                  <svg class="w-full h-full -rotate-90" viewBox="0 0 70 70">
+                    <circle cx="35" cy="35" r="${radius}" fill="none" stroke="#E5E7EB" stroke-width="8.5" />
+                    <circle
+                      cx="35"
+                      cy="35"
+                      r="${radius}"
+                      fill="none"
+                      stroke="#133E2B"
+                      stroke-width="8.5"
+                      stroke-dasharray="${circumference}"
+                      stroke-dashoffset="${offset}"
+                      stroke-linecap="round"
+                    />
+                    <circle
+                      cx="35"
+                      cy="35"
+                      r="${radius}"
+                      fill="none"
+                      stroke="#B68D40"
+                      stroke-width="8.5"
+                      stroke-dasharray="${circumference * 0.28} ${circumference}"
+                      stroke-dashoffset="-${circumference * 0.42}"
+                    />
+                  </svg>
+                  <span class="absolute text-[13px] font-extrabold text-[#133E2B]">${c.ringPct}%</span>
+                </div>
+              </div>
+
+              <!-- Card Footer Caption -->
+              <div class="mt-2.5 pt-1.5 border-t border-[#F2EFE6] flex items-center justify-between text-[11.5px]">
+                <span class="font-semibold text-[#4A5E55]">${c.summary}</span>
+                <span class="font-bold text-[#8F6B28]">Detail <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * Render Grouped Comparison SVG Bar Chart on Slide 9
+     */
+    function renderComparisonChart() {
+      const slot = document.getElementById('comparison-chart-slot');
+      if (!slot) return;
+
+      const chartW = 580;
+      const chartH = 290;
+      const padLeft = 42;
+      const padBottom = 38;
+      const padTop = 22;
+      const plotW = chartW - padLeft - 16;
+      const plotH = chartH - padBottom - padTop;
+
+      const gridLines = [0, 25, 50, 75, 100]
+        .map((val) => {
+          const y = padTop + plotH - (val / 100) * plotH;
+          return `
+            <line x1="${padLeft}" y1="${y}" x2="${chartW - 16}" y2="${y}" stroke="#E6E1D3" stroke-dasharray="${val === 0 ? '0' : '4 4'}" stroke-width="1" />
+            <text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" fill="#5C6F66" font-size="11" font-weight="600">${val}%</text>
+          `;
+        })
+        .join('');
+
+      const groupWidth = plotW / classOverviewData.length;
+      const barW = 18;
+      const gap = 4;
+
+      const bars = classOverviewData
+        .map((c, idx) => {
+          const centerX = padLeft + idx * groupWidth + groupWidth / 2;
+          const totalGroupW = barW * 3 + gap * 2;
+          const startX = centerX - totalGroupW / 2;
+
+          const metrics = [
+            { val: c.akademik, color: '#133E2B' },
+            { val: c.tahfidz, color: '#B68D40' },
+            { val: c.akhlaq, color: '#4E7A67' }
+          ];
+
+          const rects = metrics
+            .map((m, mIdx) => {
+              const bH = (m.val / 100) * plotH;
+              const x = startX + mIdx * (barW + gap);
+              const y = padTop + plotH - bH;
+              return `
+                <rect x="${x}" y="${y}" width="${barW}" height="${bH}" rx="3" fill="${m.color}" />
+                <text x="${x + barW / 2}" y="${y - 5}" text-anchor="middle" fill="${m.color}" font-size="9.5" font-weight="800">${m.val}</text>
+              `;
+            })
+            .join('');
+
+          return `
+            ${rects}
+            <text x="${centerX}" y="${padTop + plotH + 22}" text-anchor="middle" fill="#133E2B" font-size="12" font-weight="800">${c.label}</text>
+          `;
+        })
+        .join('');
+
+      slot.innerHTML = `
+        <svg viewBox="0 0 ${chartW} ${chartH}" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          ${gridLines}
+          ${bars}
+        </svg>
+      `;
+    }
+
+    /**
+     * 3. PRESENTATION SLIDE CONTROLLER
+     */
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let currentSlide = 0;
+
+    function updateSlideUI() {
+      slides.forEach((slide, idx) => {
+        if (idx === currentSlide) {
+          slide.classList.add('active');
+        } else {
+          slide.classList.remove('active');
+        }
+      });
+
+      // Hide corner badge on Slide 1 (which already features the large hero emblem)
+      const badge = document.getElementById('corner-logo-badge');
+      if (badge) {
+        badge.style.opacity = currentSlide === 0 ? '0' : '1';
+        badge.style.pointerEvents = currentSlide === 0 ? 'none' : 'auto';
+      }
+
+      // Update counter & button disabled states
+      document.getElementById('slide-counter').textContent = `${currentSlide + 1} / ${slides.length}`;
+      document.getElementById('btn-prev').disabled = currentSlide === 0;
+      document.getElementById('btn-next').disabled = currentSlide === slides.length - 1;
+
+      // Highlight active item in overview modal
+      document.querySelectorAll('.overview-item').forEach((item, idx) => {
+        if (idx === currentSlide) {
+          item.classList.add('ring-2', 'ring-[#B68D40]', 'bg-[#133E2B]', 'text-white');
+          item.classList.remove('bg-white', 'text-[#133E2B]');
+        } else {
+          item.classList.remove('ring-2', 'ring-[#B68D40]', 'bg-[#133E2B]', 'text-white');
+          item.classList.add('bg-white', 'text-[#133E2B]');
+        }
+      });
+    }
+
+    function goToSlide(index) {
+      if (index >= 0 && index < slides.length) {
+        currentSlide = index;
+        updateSlideUI();
+        closeOverview();
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        updateSlideUI();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateSlideUI();
+      }
+    }
+
+    /**
+     * Quick Slide Jump Modal
+     */
+    function buildOverviewModal() {
+      const list = document.getElementById('overview-list');
+      if (!list) return;
+
+      list.innerHTML = slides
+        .map((s, idx) => {
+          const title = s.getAttribute('data-title') || `Slide ${idx + 1}`;
+          return `
+            <button
+              onclick="goToSlide(${idx})"
+              class="overview-item text-left p-3.5 rounded-xl border border-[#DFD7C2] bg-white text-[#133E2B] hover:border-[#B68D40] transition-all shadow-sm flex flex-col justify-between h-24"
+            >
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#B68D40]">Slide ${idx + 1}</span>
+              <span class="text-xs font-bold leading-snug line-clamp-2">${title.replace(/^\d+\.\s*/, '')}</span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function toggleOverview() {
+      const modal = document.getElementById('overview-modal');
+      modal.classList.toggle('open');
+    }
+
+    function closeOverview() {
+      const modal = document.getElementById('overview-modal');
+      modal.classList.remove('open');
+    }
+
+    /**
+     * Fullscreen Projector Mode
+     */
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+    }
+
+    /**
+     * Responsive 16:9 Stage Auto-Scaling to Fit Any Projector or Laptop Screen
+     * Disabled on tablet/mobile (< 1024px) so native responsive CSS layout takes over.
+     */
+    function scaleStageToFit() {
+      const stage = document.getElementById('slide-stage');
+      if (!stage) return;
+      if (window.innerWidth < 1024) {
+        stage.style.transform = 'none';
+        return;
+      }
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const scaleX = vw / 1280;
+      const scaleY = vh / 720;
+      const scale = Math.min(scaleX, scaleY);
+      stage.style.transform = `scale(${scale})`;
+    }
+
+    /**
+     * Keyboard & Touch Swipe Support
+     */
+    document.addEventListener('keydown', (e) => {
+      const modalOpen = document.getElementById('overview-modal').classList.contains('open');
+      if (e.key === 'Escape' && modalOpen) {
+        closeOverview();
+        return;
+      }
+      if (modalOpen) return;
+
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      } else if (e.key.toLowerCase() === 'g') {
+        toggleOverview();
+      }
+    });
+
+    // Touch Swipe Support for Tablet/Touchscreen
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      // Inject crisp SVG logo into all logo slots
+      document.querySelectorAll('.school-logo-slot').forEach((slot) => {
+        slot.innerHTML = getSchoolLogoSVG();
+      });
+
+      renderOverviewCards();
+      renderComparisonChart();
+      buildOverviewModal();
+      updateSlideUI();
+      scaleStageToFit();
+    });
+
+    window.addEventListener('resize', scaleStageToFit);
+  </script>
+</body>
+</html>
